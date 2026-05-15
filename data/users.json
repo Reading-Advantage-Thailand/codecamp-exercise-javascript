@@ -1,0 +1,10 @@
+[
+  { "id": 1, "name": "Alice Johnson", "email": "alice@example.com", "department": "Engineering", "role": "Frontend Developer" },
+  { "id": 2, "name": "Bob Smith", "email": "bob@example.com", "department": "Engineering", "role": "Backend Developer" },
+  { "id": 3, "name": "Carol Williams", "email": "carol@example.com", "department": "Design", "role": "UI Designer" },
+  { "id": 4, "name": "David Brown", "email": "david@example.com", "department": "Design", "role": "UX Researcher" },
+  { "id": 5, "name": "Eve Davis", "email": "eve@example.com", "department": "Product", "role": "Product Manager" },
+  { "id": 6, "name": "Frank Miller", "email": "frank@example.com", "department": "Engineering", "role": "DevOps Engineer" },
+  { "id": 7, "name": "Grace Wilson", "email": "grace@example.com", "department": "Product", "role": "Data Analyst" },
+  { "id": 8, "name": "Henry Taylor", "email": "henry@example.com", "department": "Marketing", "role": "Content Writer" }
+]
