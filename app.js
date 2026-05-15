@@ -1,40 +1,83 @@
-// TODO: Store all users in this variable after fetching
 let allUsers = [];
 
-// TODO: Implement fetchUsers() — load data/users.json using fetch
-// - Use async/await
-// - Check response.ok
-// - Handle errors with try/catch
-// - Call renderUsers() and renderDepartmentButtons() on success
-// - Show error message on failure
 const fetchUsers = async () => {
-  // Your code here
+  try {
+    const response = await fetch("./data/users.json");
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status}: Failed to load users`);
+    }
+    allUsers = await response.json();
+    renderUsers(allUsers);
+    renderDepartmentButtons();
+  } catch (error) {
+    const errorEl = document.getElementById("error-message");
+    errorEl.textContent = `Error: ${error.message}`;
+    errorEl.style.display = "block";
+  }
 };
 
-// TODO: Implement renderUsers(users) — display user cards
-// - Use .map() to create HTML for each user
-// - Set innerHTML of #user-list
-// - Each card needs: name (h3), email, department, role
 const renderUsers = (users) => {
-  // Your code here
+  const container = document.getElementById("user-list");
+  if (users.length === 0) {
+    container.innerHTML = "<p>No users found.</p>";
+    return;
+  }
+  container.innerHTML = users
+    .map(
+      (user) => `
+      <div class="user-card">
+        <h3>${user.name}</h3>
+        <p>${user.email}</p>
+        <p><strong>${user.department}</strong> — ${user.role}</p>
+      </div>
+    `,
+    )
+    .join("");
 };
 
-// TODO: Implement renderDepartmentButtons() — create filter buttons
-// - Extract unique departments from allUsers
-// - Create an "All" button plus one button per department
-// - Add click handlers that filter allUsers by department
 const renderDepartmentButtons = () => {
-  // Your code here
+  const container = document.getElementById("department-filters");
+  const departments = [...new Set(allUsers.map((u) => u.department))];
+
+  const allBtn = document.createElement("button");
+  allBtn.textContent = "All";
+  allBtn.classList.add("active");
+  allBtn.addEventListener("click", () => {
+    renderUsers(allUsers);
+    container.querySelectorAll("button").forEach((b) => b.classList.remove("active"));
+    allBtn.classList.add("active");
+  });
+  container.appendChild(allBtn);
+
+  departments.forEach((dept) => {
+    const btn = document.createElement("button");
+    btn.textContent = dept;
+    btn.addEventListener("click", () => {
+      const filtered = allUsers.filter((u) => u.department === dept);
+      renderUsers(filtered);
+      container.querySelectorAll("button").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+    });
+    container.appendChild(btn);
+  });
 };
 
-// TODO: Add an 'input' event listener to #search-input
-// - Filter allUsers by name or email (case-insensitive)
-// - Call renderUsers() with the filtered array
+const searchInput = document.getElementById("search-input");
+searchInput.addEventListener("input", () => {
+  const query = searchInput.value.toLowerCase().trim();
+  const filtered = allUsers.filter(
+    (u) =>
+      u.name.toLowerCase().includes(query) ||
+      u.email.toLowerCase().includes(query),
+  );
+  renderUsers(filtered);
+});
 
-// TODO: Implement dark mode toggle
-// - Add a 'click' event listener to #dark-mode-toggle
-// - Toggle 'dark-mode' class on document.body
-// - Update button text
+const toggleBtn = document.getElementById("dark-mode-toggle");
+toggleBtn.addEventListener("click", () => {
+  document.body.classList.toggle("dark-mode");
+  const isDark = document.body.classList.contains("dark-mode");
+  toggleBtn.textContent = isDark ? "Light Mode" : "Dark Mode";
+});
 
-// Load users when the page loads
 fetchUsers();
