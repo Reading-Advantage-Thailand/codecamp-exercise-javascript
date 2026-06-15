@@ -1,82 +1,198 @@
-* { margin: 0; padding: 0; box-sizing: border-box; }
+/* ==========================================================================
+   1. RESET & VARIABLES (ตั้งค่าเริ่มต้นและโทนสี)
+   ========================================================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
 
-body {
-  font-family: system-ui, -apple-system, sans-serif;
-  line-height: 1.6;
-  color: #1a1a2e;
-  background-color: #fafafa;
-  padding: 2rem;
+:root {
+  /* โหมดสว่าง (Light Mode) */
+  --bg-body: #f8fafc;
+  --bg-card: #ffffff;
+  --text-main: #0f172a;
+  --text-muted: #64748b;
+  --border-color: #e2e8f0;
+  --accent-color: #3b82f6;
+  --accent-hover: #1d4ed8;
+  --error-bg: #fee2e2;
+  --error-text: #991b1b;
 }
 
 body.dark-mode {
-  background-color: #1a1a2e;
-  color: #fafafa;
+  /* โหมดมืด (Dark Mode) */
+  --bg-body: #0f172a;
+  --bg-card: #1e293b;
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --border-color: #334155;
+  --accent-color: #38bdf8;
+  --accent-hover: #0ea5e9;
+  --error-bg: #451a1a;
+  --error-text: #fca5a5;
+}
+
+/* ==========================================================================
+   2. BODY & LAYOUT
+   ========================================================================== */
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  line-height: 1.6;
+  background-color: var(--bg-body);
+  color: var(--text-main);
+  padding: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
 }
 
 header {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  margin-bottom: 2.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+h1 {
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+/* ปุ่มเปิด/ปิด Dark Mode */
+#dark-mode-toggle {
+  padding: 0.6rem 1.2rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-card);
+  color: var(--text-main);
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+#dark-mode-toggle:hover {
+  background-color: var(--border-color);
+}
+
+/* ==========================================================================
+   3. CONTROLS (ช่องค้นหา & ปุ่มตัวกรองแผนก)
+   ========================================================================== */
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
   margin-bottom: 2rem;
 }
 
-.controls {
-  margin-bottom: 1.5rem;
-}
-
+/* ช่องค้นหา */
 #search-input {
   width: 100%;
-  padding: 0.75rem;
+  padding: 0.8rem 1.2rem;
   font-size: 1rem;
-  border: 1px solid #e2e8f0;
-  border-radius: 0.5rem;
-  margin-bottom: 1rem;
+  border: 2px solid var(--border-color);
+  border-radius: 0.75rem;
+  background-color: var(--bg-card);
+  color: var(--text-main);
+  outline: none;
 }
 
+#search-input:focus {
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+/* โซนปุ่มแผนก */
 #department-filters {
   display: flex;
-  gap: 0.5rem;
+  gap: 0.6rem;
   flex-wrap: wrap;
 }
 
 #department-filters button {
-  padding: 0.5rem 1rem;
-  border: 1px solid #e2e8f0;
+  padding: 0.5rem 1.2rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  border: 1px solid var(--border-color);
   border-radius: 9999px;
-  background: white;
+  background-color: var(--bg-card);
+  color: var(--text-main);
   cursor: pointer;
 }
 
-#department-filters button.active {
-  background-color: #1a1a2e;
-  color: white;
+#department-filters button:hover {
+  border-color: var(--accent-color);
+  color: var(--accent-color);
 }
 
+/* สไตล์ตอนปุ่มโดนกด (Active) */
+#department-filters button.active {
+  background-color: var(--accent-color);
+  color: #ffffff;
+  border-color: var(--accent-color);
+}
+
+body.dark-mode #department-filters button.active {
+  color: #0f172a; /* ให้ตัวหนังสือโหมดมืดตอนกดปุ่มอ่านง่ายขึ้น */
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   4. USER GRID & CARDS (แสดงผลพนักงาน)
+   ========================================================================== */
 .user-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.5rem;
 }
 
+/* กล่องการ์ดพนักงาน */
 .user-card {
-  border: 1px solid #e2e8f0;
-  border-radius: 0.5rem;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 1rem;
   padding: 1.5rem;
-  background: white;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+  position: relative;
+  overflow: hidden;
 }
 
-body.dark-mode .user-card {
-  background: #16213e;
-  border-color: #2d3748;
+.user-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  border-color: var(--accent-color);
 }
 
-.user-card h3 { margin-bottom: 0.25rem; }
-.user-card p { color: #718096; font-size: 0.875rem; }
+.user-card h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+  color: var(--text-main);
+}
 
+.user-card p {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-bottom: 0.4rem;
+}
+
+.user-card p strong {
+  color: var(--text-main);
+  font-weight: 500;
+}
+
+/* ==========================================================================
+   5. ERROR MESSAGE (จัดการเคส Error)
+   ========================================================================== */
 .error {
-  padding: 1rem;
-  background-color: #fed7d7;
-  color: #c53030;
-  border-radius: 0.5rem;
-  margin-bottom: 1rem;
+  padding: 1rem 1.5rem;
+  background-color: var(--error-bg);
+  color: var(--error-text);
+  border-radius: 0.75rem;
+  border: 1px solid transparent;
+  margin-bottom: 1.5rem;
+  font-weight: 500;
 }
